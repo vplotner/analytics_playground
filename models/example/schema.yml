@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_hello_world
+    description: "Staging model for hello world greetings"
+    columns:
+      - name: greeting
+        description: "The greeting text"
+        tests:
+          - not_null
+          - unique
+
+  - name: marts_orders
+    description: "Mart layer model joining orders with customer information"
+    columns:
+      - name: order_id
+        description: "Unique order identifier"
+        tests:
+          - not_null
+          - unique
+
+      - name: user_id
+        description: "Customer who placed the order"
+        tests:
+          - not_null
+
+      - name: first_name
+        description: "Customer's first name"
+
+      - name: last_name
+        description: "Customer's last name"
+
+      - name: email
+        description: "Customer email address"
+        tests:
+          - not_null
+
+      - name: status
+        description: "Current status of the order"
+
+      - name: created_at
+        description: "When the order was placed"
+        tests:
+          - not_null
+
+      - name: loaded_at
+        description: "Timestamp when this record was loaded by dbt"
+        tests:
+          - not_null

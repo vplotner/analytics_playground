@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: analytics_playground
+    database: my-analytics-project-495423
+    schema: analytics_playground
+    tables:
+      - name: hello_world
+
+  - name: thelook_ecommerce
+    database: bigquery-public-data
+    schema: thelook_ecommerce
+    tables:
+      - name: orders
+      - name: users
